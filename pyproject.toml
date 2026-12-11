@@ -18,12 +18,19 @@ name = "nomad-distribution"
 description = "nomad distribution template"
 version = "0.1"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { file = "LICENSE" }
-dependencies = ["nomad-lab[parsing, infrastructure]==1.4.2", "plotly<6.0"]
+dependencies = [
+  "nomad-lab[infrastructure]==2.0.2",
+]
+
+[project.urls]
+repository = "https://github.com/FAIRmat-NFDI/nomad-distro-template"
 
 [project.optional-dependencies]
 plugins = [
+  "nomad-north-jupyter>=0.2.6",
+  "nomad-gui==2.0.2",
   "nomad-pvcomb @ git+https://codebase.helmholtz.cloud/pvcomb/nomad-pvcomb.git@develop",
   'nomad-material-processing',
   'nomad-measurements',
@@ -31,16 +38,18 @@ plugins = [
   'nomad-chemical-energy @ git+https://github.com/nomad-hzb/nomad-chemical-energy.git'
 ]
 jupyter = [
-'voila','ipyaggrid','ipydatagrid','ipysheet','pyvis','lmfit','jupyter-flex','ipympl', 'jupyterhub<5','oauthenticator<16', 'ipyvuetify','ipykernel<7','ipython<9'
+'voila','ipyaggrid','ipydatagrid','ipysheet','pyvis','lmfit','jupyter-flex','ipympl', 'jupyterhub<5', 'ipyvuetify','ipykernel<7','ipython<9'
 ]
 cpu-action = []
-dev = ["nomad-lab[parsing, infrastructure, dev]==1.4.2"]
 
+
+dev = ["nomad-lab[infrastructure, dev]==2.0.2"]
 
 [tool.uv]
 extra-index-url = [
   "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple",
 ]
+prerelease = "if-necessary-or-explicit"
 constraint-dependencies = ["hyperspy>=1.7.6", "pyzmq==27.0.2"]
 
 [tool.setuptools.packages.find]

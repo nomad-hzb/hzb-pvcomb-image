@@ -1,6 +1,8 @@
 services:
-  api_host: "localhost"
-  api_base_path: "/nomad-oasis"
+  api_port: 80
+  api_base_path: "/backend"
+  upload_limit: 10000
+  upload_members_group_search_enabled: true
 
 oasis:
   is_oasis: true
@@ -12,11 +14,43 @@ plugins:
       nomad_north_jupyter.north_tools:jupyter:
         north_tool:
           image: ghcr.io/nomad-hzb/hzb-pvcomb-image/jupyter:main
+      nomad_north_voila.north_tools:voila:
+        north_tool:
+          image: ghcr.io/nomad-hzb/hzb-pvcomb-image/jupyter:main
+    include: [
+      'nomad_pvcomb.schema_packages:pvcomb_schema_package',
+      'nomad_pvcomb.schema_packages:pvcomb_sample_package',
+      'nomad_pvcomb.schema_packages:pvcomb_experimental_plan_package',
+      'nomad_pvcomb.apps:pvcomb_voila_app',
+      'nomad_pvcomb.apps:pvcomb_eqe_app',
+      'nomad_pvcomb.apps:pvcomb_jv_led_app',
+      'nomad_pvcomb.apps:pvcomb_jv_cigs_app',
+      'nomad_pvcomb.apps:pvcomb_jv_single_app',
+      'nomad_pvcomb.apps:pvcomb_pecvd_app',
+      'nomad_pvcomb.apps:pvcomb_texturing_app',
+      'nomad_pvcomb.apps:pvcomb_sde_app',
+      'nomad_pvcomb.apps:pvcomb_los_sputtering_app',
+      'nomad_pvcomb.apps:pvcomb_qsspc_app',
+      'nomad_pvcomb.apps:pvcomb_xps_app',
+      'nomad_pvcomb.apps:pvcomb_pvdb_app',
+      'nomad_pvcomb.apps:pvcomb_screen_printing_app',
+      'nomad_pvcomb.apps:pvcomb_batch_app',
+      'nomad_pvcomb.apps:pvcomb_sample_app',
+      "nomad_chemical_energy.parsers:tfc_sputtering_parser",
+      "nomad_chemical_energy.parsers:tfc_xrf_parser",
+      "nomad_chemical_energy.schema_packages:tfc_schema_package",
+      "nomad_chemical_energy.parsers:hzb_general_process_parser",
+      "nomad_chemical_energy.schema_packages:hzb_catlab_package",
+      #"nomad_chemical_energy.apps:catlab_combinatorial_library_app",
+      "nomad_chemical_energy.apps:catlab_pixel_app",
+      "nomad_chemical_energy.apps:eln_app",
+      "nomad_north_jupyter.north_tools:jupyter",
+      "nomad_north_voila.north_tools:voila",
+    ]
 
 meta:
   deployment: "oasis"
-  deployment_url: "https://my-oasis.org/api"
-  maintainer_email: "me@my-oasis.org"
+  maintainer_email: ''
 
 logstash:
   enabled: false
@@ -29,4 +63,13 @@ mongo:
 
 elastic:
   entries_index: nomad_oasis_entries_v1
-  materials_index: nomad_oasis_materials_v1
+
+north:
+  enabled: true
+  enable_new_hub_api: true
+
+ui:
+  theme:
+    title: "NOMAD PVcomB"
+  unit_systems:
+    selected: "SI"

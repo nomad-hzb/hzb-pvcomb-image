@@ -2804,14 +2804,14 @@ wheels = [
 
 [[package]]
 name = "ipyvue"
-version = "1.14.0"
+version = "1.14.1"
 source = { registry = "https://gitlab.mpcdf.mpg.de/api/v4/projects/2187/packages/pypi/simple" }
 dependencies = [
     { name = "ipywidgets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/06/46/8eeb604718358b6e42b112544daca3fb8ce6a1d6a57e98f4eed895aebfe5/ipyvue-1.14.0.tar.gz", hash = "sha256:a0b9876545fb7ff9d70a206639c1870eb7fc66b4514263d45634c928457b5c82", size = 2221340, upload-time = "2026-12-08T11:00:31.089Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6a/7c/bc5e6c6d9b1e9daa659128a8d6632f36d327e11258441a48ffe69bf7429d/ipyvue-1.14.1.tar.gz", hash = "sha256:afbf2e3057117b824b3f7340f1dd0137636a08eda399b0ac2b4cbcbba58ebc34", size = 2229357, upload-time = "2026-12-11T14:18:03.14Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/34/57/ed10e499744481092ddc64ad1f8ff865ce77183028e12bdc756fabce29dd/ipyvue-1.14.0-py2.py3-none-any.whl", hash = "sha256:4b19cac12ae4aba3e3d876ca9ceb9d309a15008927aeece9004614efc15bc752", size = 3381522, upload-time = "2026-12-08T11:00:28.621Z" },
+    { url = "https://files.pythonhosted.org/packages/05/22/4cb253167e9dc0a3f9684504d1bf69eed6a52acf53a61d52e1b6c4d41148/ipyvue-1.14.1-py2.py3-none-any.whl", hash = "sha256:d1e670bcb8cdf4d8d71d7e3062ff01b8765cc651f5a5621e5a5f11a667c10d53", size = 3391623, upload-time = "2026-12-11T14:18:01.484Z" },
 ]
 
 [[package]]
